@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" translate="no">
+<html lang="es" translate="no" data-theme="bosque">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#211F1C">
+<meta name="theme-color" content="#1E3B2C">
 <title>Climb Diary</title>
 <meta name="google" content="notranslate">
 <link rel="manifest" href="./manifest.json">
@@ -37,12 +37,67 @@
   input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
   .sv-desc,.note-display p,.comment-box{-webkit-user-select:text;user-select:text;}
   body{
-    background:#F0E8D6;
+    background:var(--bg,#F0E8D6);
     color:var(--ink-900);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     overscroll-behavior-y:none;
     padding-bottom:calc(72px + env(safe-area-inset-bottom));
   }
+
+  /* ====== PLANTILLAS DE ESTILO ====== */
+  html[data-theme="noche"]{
+    --bg:#0F1416; --paper:#1A2226; --stone-50:#141B1E; --stone-100:#222C31; --stone-200:#2A353B; --stone-300:#33414A; --stone-500:#8B9AA3;
+    --ink-900:#ECF1F2; --ink-800:#D5DDE0; --ink-700:#B7C3C8; --moss-600:#4FB58A; --moss-100:#1F3A32; --rust-100:#3A2519; --slate-100:#1E3038;
+    --shadow:0 4px 22px rgba(0,0,0,0.45); --radius:18px;
+    --top-grad:linear-gradient(180deg,#1B2A33 0%,#22343A 45%,#2C4140 100%);
+    color-scheme:dark;
+  }
+  html[data-theme="granito"]{
+    --bg:#E9EDF1; --paper:#FFFFFF; --stone-50:#F2F5F8; --stone-100:#E3E8EE; --stone-200:#D6DDE5; --stone-300:#CBD3DC; --stone-500:#7C8896;
+    --ink-900:#14202B; --ink-800:#22313F; --ink-700:#38495A; --moss-600:#2F6FED; --moss-100:#DCE7FD; --rust-600:#E5484D; --rust-100:#FBE3E4;
+    --shadow:0 6px 24px rgba(20,32,43,0.08); --radius:14px;
+    --top-grad:linear-gradient(180deg,#3B4B5C 0%,#5C7189 50%,#9DB0C4 100%);
+  }
+  html[data-theme="atardecer"]{
+    --bg:#FBEBDD; --paper:#FFF8F1; --stone-50:#FCEFE4; --stone-100:#F6DFCC; --stone-200:#EFD0B8; --stone-300:#E8C4A8; --stone-500:#A8795A;
+    --ink-900:#3A1F14; --ink-800:#4D2D20; --ink-700:#6B4333; --moss-600:#D9622B; --moss-100:#FADCC8; --rust-600:#B3261E; --rust-100:#F8D9D3;
+    --shadow:0 6px 22px rgba(120,50,20,0.12); --radius:24px;
+    --top-grad:linear-gradient(180deg,#7B3B4F 0%,#C9604A 48%,#F0A867 100%);
+  }
+  html[data-theme="bosque"]{
+    --bg:#DDE5D6; --paper:#F4F8EF; --stone-50:#E6EDDF; --stone-100:#D3DECB; --stone-200:#C5D3BB; --stone-300:#B6C7AB; --stone-500:#6F8563;
+    --ink-900:#16241A; --ink-800:#22362A; --ink-700:#34503D; --moss-600:#2F7A4A; --moss-100:#CFE4D3; --rust-600:#A4511F;
+    --shadow:0 4px 18px rgba(22,36,26,0.10); --radius:22px;
+    --top-grad:linear-gradient(180deg,#1E3B2C 0%,#3F6B4E 55%,#8FB08A 100%);
+  }
+  html[data-theme="magnesio"]{
+    --bg:#F7F7F5; --paper:#FFFFFF; --stone-50:#F1F1EE; --stone-100:#E8E8E4; --stone-200:#DDDDD8; --stone-300:#D1D1CB; --stone-500:#8A8A83;
+    --ink-900:#111111; --ink-800:#1F1F1F; --ink-700:#3A3A3A; --moss-600:#111111; --moss-100:#EDEDE9; --rust-600:#E8431C; --rust-100:#FCE4DD;
+    --shadow:none; --radius:6px;
+    --top-grad:linear-gradient(180deg,#111111 0%,#2A2A2A 100%);
+  }
+  html[data-theme="noche"] header.topbar, html[data-theme="noche"] .bottom-nav, html[data-theme="noche"] nav{--paper:#FAF9F5;}
+  html[data-theme="magnesio"] .list-item{border-width:1.5px; border-color:#111;}
+  html[data-theme="noche"] .sheet, html[data-theme="noche"] input, html[data-theme="noche"] textarea, html[data-theme="noche"] select{color:var(--ink-900);}
+  html[data-theme="noche"] input, html[data-theme="noche"] textarea, html[data-theme="noche"] select{background:var(--stone-100); border-color:var(--stone-300);}
+  .theme-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:6px 0 4px;}
+  .theme-card{border:2px solid var(--stone-300); border-radius:14px; padding:8px; background:var(--paper); cursor:pointer; text-align:left; color:var(--ink-900); font:inherit;}
+  .theme-card.active{border-color:var(--moss-600); box-shadow:0 0 0 2px var(--moss-600) inset;}
+  .theme-card .tc-prev{height:46px; border-radius:9px; display:flex; align-items:flex-end; gap:4px; padding:5px; margin-bottom:6px; overflow:hidden;}
+  .theme-card .tc-prev i{display:block; flex:1; border-radius:4px; height:55%;}
+  .theme-card .tc-name{font-weight:800; font-size:0.82rem;}
+  .theme-card .tc-sub{font-size:0.68rem; opacity:.7;}
+  /* proyectos cercanos */
+  .nearby-card{background:var(--paper); border:1px solid var(--stone-300); border-radius:var(--radius); box-shadow:var(--shadow); padding:10px 12px; margin:6px 0 14px;}
+  .nearby-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .nearby-head h3{margin:0; font-size:0.92rem; font-weight:800;}
+  .nearby-add{border:none; background:var(--moss-600); color:#fff; border-radius:16px; padding:6px 12px; font-weight:800; font-size:0.74rem; cursor:pointer;}
+  .nearby-row{display:flex; align-items:center; gap:8px; padding:8px 2px; border-top:1px solid var(--stone-100); cursor:pointer;}
+  .nearby-row:first-of-type{margin-top:6px;}
+  .nearby-row .np-name{flex:1; min-width:0; font-weight:700; font-size:0.88rem; overflow-wrap:anywhere;}
+  .nearby-row .np-sec{font-size:0.72rem; color:var(--stone-500); max-width:42%; text-align:right; overflow-wrap:anywhere;}
+  .nearby-row .np-grade{font-size:0.7rem; font-weight:800; background:var(--moss-100); color:var(--moss-600); padding:2px 7px; border-radius:10px; flex-shrink:0;}
+  .nearby-empty{font-size:0.8rem; opacity:.65; padding:6px 0 2px;}
   .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;}
   .display{
     font-family:"Arial Narrow",-apple-system,"Segoe UI",sans-serif;
@@ -79,7 +134,7 @@
 
   header.topbar{
     position:relative; z-index:20; overflow:hidden;
-    background:linear-gradient(180deg, #7C8B93 0%, #A9B3AE 38%, #C7CBB8 60%, #E4DFC9 100%);
+    background:var(--top-grad, linear-gradient(180deg, #7C8B93 0%, #A9B3AE 38%, #C7CBB8 60%, #E4DFC9 100%));
     color:var(--paper);
     padding-top:env(safe-area-inset-top);
   }
@@ -1870,7 +1925,7 @@ const I18N = {
     sesion_generica:"Sesión", hoy_tag:"HOY", sin_desc_toca:"Sin descripción — toca para añadirla", sin_desc:"Sin descripción todavía.",
     fecha_hoy:"Hoy", fecha_hace_dias:(n)=>`${n} d.`, fecha_hace_semanas:(n)=>`${n} sem.`, fecha_hace_meses:(n)=>`${n} m.`,
     attempt_flash_pill:"⚡ Flash", pegues_pill:(n)=>`${n} pegues`,
-    trabajo_seg:"Trabajo (segundos)", descanso_seg:"Descanso (segundos)", rondas:"Rondas", grosor_regleta:"Grosor de regleta (mm)", notas_sector_titulo:"Notas del sector", notas_sector_ph:"Enlaces de guías, cómo llegar, apuntes…", notas_vacio:"Aún no hay notas. Toca editar para añadir enlaces o apuntes.", btn_editar_notas:"✏️ Editar", btn_guardar_notas:"Guardar", toast_notas_guardadas:"Notas guardadas", notas_btn_title:"Notas", ver_descripcion:"Ver descripción",
+    trabajo_seg:"Trabajo (segundos)", descanso_seg:"Descanso (segundos)", rondas:"Rondas", grosor_regleta:"Grosor de regleta (mm)", proy_cercanos_titulo:"Proyectos cercanos", proy_cercanos_add:"+ Añadir", proy_cercanos_vacio:"Apunta aquí proyectos de esta zona y en qué sector están.", proy_nombre:"Nombre del proyecto", proy_sector:"Sector", proy_sector_ph:"Ej: Cuarto Pelao", proy_grado:"Grado (opcional)", proy_nota:"Nota (opcional)", proy_guardar:"Guardar", proy_eliminar:"Eliminar", proy_toast_guardado:"Proyecto apuntado", proy_toast_eliminado:"Proyecto eliminado", proy_editar_titulo:"Proyecto cercano", tema_titulo:"Plantilla de estilo", tema_hint:"Cambia el aspecto de toda la app. Se aplica al instante.", tema_roca:"Roca", tema_roca_s:"Clásico terroso", tema_noche:"Noche", tema_noche_s:"Oscuro, para la tienda", tema_granito:"Granito", tema_granito_s:"Azul limpio y moderno", tema_atardecer:"Atardecer", tema_atardecer_s:"Cálido y redondeado", tema_bosque:"Bosque", tema_bosque_s:"Verdes naturales", tema_magnesio:"Magnesio", tema_magnesio_s:"Blanco/negro, minimalista", notas_sector_titulo:"Notas del sector", notas_sector_ph:"Enlaces de guías, cómo llegar, apuntes…", notas_vacio:"Aún no hay notas. Toca editar para añadir enlaces o apuntes.", btn_editar_notas:"✏️ Editar", btn_guardar_notas:"Guardar", toast_notas_guardadas:"Notas guardadas", notas_btn_title:"Notas", ver_descripcion:"Ver descripción",
     pausa:"⏸ Pausa", empezar_timer:"▶ Empezar", reanudar:"▶ Reanudar", reiniciar:"↺ Reiniciar",
     omitir_descanso:"⏭ Omitir descanso", aplicar_ajustes_timer:"Aplicar", toast_ajustes_aplicados:"Ajustes aplicados",
     ronda:(r,tot)=>`Ronda ${r}/${tot}`, serie_completa:"¡Serie completa! 💪",
@@ -2257,7 +2312,7 @@ const I18N = {
     sesion_generica:"Session", hoy_tag:"TODAY", sin_desc_toca:"No description — tap to add one", sin_desc:"No description yet.",
     fecha_hoy:"Today", fecha_hace_dias:(n)=>`${n}d`, fecha_hace_semanas:(n)=>`${n}w`, fecha_hace_meses:(n)=>`${n}mo`,
     attempt_flash_pill:"⚡ Flash", pegues_pill:(n)=>`${n} tries`,
-    trabajo_seg:"Work (seconds)", descanso_seg:"Rest (seconds)", rondas:"Rounds", grosor_regleta:"Edge thickness (mm)", notas_sector_titulo:"Sector notes", notas_sector_ph:"Guide links, how to get there, notes…", notas_vacio:"No notes yet. Tap edit to add links or notes.", btn_editar_notas:"✏️ Edit", btn_guardar_notas:"Save", toast_notas_guardadas:"Notes saved", notas_btn_title:"Notes", ver_descripcion:"View description",
+    trabajo_seg:"Work (seconds)", descanso_seg:"Rest (seconds)", rondas:"Rounds", grosor_regleta:"Edge thickness (mm)", proy_cercanos_titulo:"Nearby projects", proy_cercanos_add:"+ Add", proy_cercanos_vacio:"Note down projects in this area and which sector they are in.", proy_nombre:"Project name", proy_sector:"Sector", proy_sector_ph:"E.g. Cuarto Pelao", proy_grado:"Grade (optional)", proy_nota:"Note (optional)", proy_guardar:"Save", proy_eliminar:"Delete", proy_toast_guardado:"Project saved", proy_toast_eliminado:"Project deleted", proy_editar_titulo:"Nearby project", tema_titulo:"Style template", tema_hint:"Changes the look of the whole app. Applied instantly.", tema_roca:"Rock", tema_roca_s:"Classic earthy", tema_noche:"Night", tema_noche_s:"Dark, easy on the eyes", tema_granito:"Granite", tema_granito_s:"Clean modern blue", tema_atardecer:"Sunset", tema_atardecer_s:"Warm and rounded", tema_bosque:"Forest", tema_bosque_s:"Natural greens", tema_magnesio:"Chalk", tema_magnesio_s:"Black & white, minimal", notas_sector_titulo:"Sector notes", notas_sector_ph:"Guide links, how to get there, notes…", notas_vacio:"No notes yet. Tap edit to add links or notes.", btn_editar_notas:"✏️ Edit", btn_guardar_notas:"Save", toast_notas_guardadas:"Notes saved", notas_btn_title:"Notes", ver_descripcion:"View description",
     pausa:"⏸ Pause", empezar_timer:"▶ Start", reanudar:"▶ Resume", reiniciar:"↺ Reset",
     omitir_descanso:"⏭ Skip rest", aplicar_ajustes_timer:"Apply", toast_ajustes_aplicados:"Settings applied",
     ronda:(r,tot)=>`Round ${r}/${tot}`, serie_completa:"Set complete! 💪",
@@ -2420,9 +2475,25 @@ let cachedSettings = {
   units:"kg",           // 'kg' | 'lbs'
   visibility:"private", // 'public' | 'friends' | 'private' — preparado para la futura capa social
 };
+const THEMES = [
+  {id:"roca", bar:"#211F1C", prev:["#E4E0D4","#55684A","#A8461F"], bg:"#F0E8D6"},
+  {id:"noche", bar:"#0F1416", prev:["#222C31","#4FB58A","#ECF1F2"], bg:"#0F1416"},
+  {id:"granito", bar:"#3B4B5C", prev:["#CBD3DC","#2F6FED","#14202B"], bg:"#E9EDF1"},
+  {id:"atardecer", bar:"#7B3B4F", prev:["#F6DFCC","#D9622B","#7B3B4F"], bg:"#FBEBDD"},
+  {id:"bosque", bar:"#1E3B2C", prev:["#C5D3BB","#2F7A4A","#16241A"], bg:"#DDE5D6"},
+  {id:"magnesio", bar:"#111111", prev:["#E8E8E4","#111111","#E8431C"], bg:"#F7F7F5"},
+];
+function applyTheme(id){
+  const th = THEMES.find(x=>x.id===id) || THEMES[0];
+  if(th.id==="roca") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", th.id);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute("content", th.bar);
+}
 async function loadSettings(){
   const s = await dbGet("meta","settings");
   if(s) cachedSettings = Object.assign({}, cachedSettings, s);
+  try{ applyTheme(cachedSettings.theme||"bosque"); }catch(e){}
   return cachedSettings;
 }
 async function saveSettingsPatch(patch){
@@ -3121,6 +3192,83 @@ function openLocationMenu(loc){
   });
 }
 
+function openNearbyProjectSheet(loc, existing, sectorNames, done){
+  const isEdit = !!existing;
+  openSheet(`
+    <h2>🎯 ${t("proy_editar_titulo")}</h2>
+    <label class="field-label">${t("proy_nombre")}</label>
+    <input type="text" id="npName" maxlength="60" placeholder="${t("ph_nombre")}">
+    <label class="field-label">${t("proy_sector")}</label>
+    <input type="text" id="npSector" maxlength="60" list="npSectorList" placeholder="${escapeAttr(t("proy_sector_ph"))}">
+    <datalist id="npSectorList">${sectorNames.map(n=>`<option value="${escapeAttr(n)}">`).join("")}</datalist>
+    <label class="field-label">${t("proy_grado")}</label>
+    <input type="text" id="npGrade" maxlength="10" placeholder="${escapeAttr(gradePlaceholder())}">
+    <label class="field-label">${t("proy_nota")}</label>
+    <textarea id="npNote" maxlength="300" style="min-height:70px;"></textarea>
+    <div class="btn-row" style="flex-direction:column;margin-top:10px;">
+      <button class="btn btn-primary" id="npSave" style="width:100%;">${t("proy_guardar")}</button>
+      ${isEdit?`<button class="btn btn-ghost" id="npDel" style="width:100%;color:var(--rust-600);">${t("proy_eliminar")}</button>`:""}
+    </div>
+  `,(root)=>{
+    if(existing){
+      root.querySelector("#npName").value = existing.name||"";
+      root.querySelector("#npSector").value = existing.sector||"";
+      root.querySelector("#npGrade").value = existing.grade||"";
+      root.querySelector("#npNote").value = existing.note||"";
+    }
+    root.querySelector("#npSave").onclick = async ()=>{
+      const name = root.querySelector("#npName").value.trim();
+      if(!name){ toast(t("ph_nombre")); return; }
+      const rec = {
+        id: existing ? existing.id : uid(),
+        name,
+        sector: root.querySelector("#npSector").value.trim(),
+        grade: root.querySelector("#npGrade").value.trim(),
+        note: root.querySelector("#npNote").value.trim(),
+        createdAt: existing ? (existing.createdAt||Date.now()) : Date.now(),
+      };
+      const list = (loc.nearbyProjects||[]).filter(x=>x.id!==rec.id);
+      list.push(rec);
+      loc.nearbyProjects = list;
+      await dbPut("locations", loc);
+      toast(t("proy_toast_guardado"));
+      closeSheet();
+      done();
+    };
+    const del = root.querySelector("#npDel");
+    if(del) del.onclick = async ()=>{
+      loc.nearbyProjects = (loc.nearbyProjects||[]).filter(x=>x.id!==existing.id);
+      await dbPut("locations", loc);
+      toast(t("proy_toast_eliminado"));
+      closeSheet();
+      done();
+    };
+  });
+}
+function nearbyProjectsHTML(loc){
+  const list = (loc.nearbyProjects||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  let h = `<div class="nearby-card"><div class="nearby-head"><h3>🎯 ${t("proy_cercanos_titulo")}${list.length?` (${list.length})`:""}</h3><button class="nearby-add" id="nearbyAddBtn">${t("proy_cercanos_add")}</button></div>`;
+  if(!list.length) h += `<div class="nearby-empty">${t("proy_cercanos_vacio")}</div>`;
+  for(const p of list){
+    h += `<div class="nearby-row" data-np="${p.id}">
+      <div class="np-name">${escapeHtml(p.name)}${p.note?`<div style="font-weight:400;font-size:0.74rem;opacity:.7;">${escapeHtml(p.note)}</div>`:""}</div>
+      ${p.grade?`<span class="np-grade">${escapeHtml(p.grade)}</span>`:""}
+      ${p.sector?`<div class="np-sec">${escapeHtml(p.sector)}</div>`:""}
+    </div>`;
+  }
+  return h + `</div>`;
+}
+function wireNearbyProjects(loc, sectorNames){
+  const again = ()=>render();
+  const add = document.getElementById("nearbyAddBtn");
+  if(add) add.onclick = ()=>openNearbyProjectSheet(loc, null, sectorNames, again);
+  document.querySelectorAll("[data-np]").forEach(el=>{
+    el.addEventListener("click",()=>{
+      const p = (loc.nearbyProjects||[]).find(x=>x.id===el.dataset.np);
+      if(p) openNearbyProjectSheet(loc, p, sectorNames, again);
+    });
+  });
+}
 async function renderSectorsView(loc){
   setHeader(loc.name, t("header_sectores"), true);
   fabBtn.style.display = "flex";
@@ -3168,8 +3316,10 @@ async function renderSectorsView(loc){
 
   let html = `<div class="section-title">${t("sectores_en",escapeHtml(loc.name))}</div>`;
   html += `<div class="search-bar" style="margin:8px 4px 14px;"><span class="search-icon">${searchIconSVG(14)}</span><input type="search" id="secSearchInput" placeholder="${t("buscar_sector_placeholder")}" value="${escapeAttr(state.sectorSearchTerm)}"></div>`;
+  html += nearbyProjectsHTML(loc);
   html += `<div id="secBodyArea"></div>`;
   mainArea.innerHTML = html;
+  wireNearbyProjects(loc, secOfLoc.map(x=>x.name));
 
   const bodyEl = document.getElementById("secBodyArea");
 
@@ -7677,6 +7827,15 @@ async function openSettingsSheet(){
       <button class="btn btn-primary" id="setAccSave" style="width:100%;">${t("guardar_cambios_cuenta")}</button>
     </div>
 
+    <label class="field-label" style="margin-top:22px;">${t("tema_titulo")}</label>
+    <div class="sheet-sub" style="margin:0 0 6px;">${t("tema_hint")}</div>
+    <div class="theme-grid" id="setTheme">
+      ${THEMES.map(th=>`<button type="button" class="theme-card ${(cachedSettings.theme||"bosque")===th.id?"active":""}" data-theme-id="${th.id}">
+        <div class="tc-prev" style="background:${th.bar};">${th.prev.map(c=>`<i style="background:${c}"></i>`).join("")}</div>
+        <div class="tc-name">${t("tema_"+th.id)}</div><div class="tc-sub">${t("tema_"+th.id+"_s")}</div>
+      </button>`).join("")}
+    </div>
+
     <label class="field-label" style="margin-top:22px;">${t("sistema_graduacion")}</label>
     <div class="tabs-row" id="setGrade">
       <button type="button" data-grade="font" class="${cachedSettings.gradeSystem!=="vscale"?"active":""}">${t("font_label")}</button>
@@ -7749,6 +7908,14 @@ async function openSettingsSheet(){
         });
       });
     }
+    root.querySelectorAll("#setTheme [data-theme-id]").forEach(btn=>{
+      btn.addEventListener("click", async ()=>{
+        root.querySelectorAll("#setTheme .theme-card").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        applyTheme(btn.dataset.themeId);
+        await saveSettingsPatch({theme: btn.dataset.themeId});
+      });
+    });
     wireTabs("#setGrade","gradeSystem","grade");
     wireTabs("#setLang","language","lang");
     wireTabs("#setUnits","units","units");
